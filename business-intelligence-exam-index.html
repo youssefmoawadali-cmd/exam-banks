@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIS401: Business Intelligence in Practice — Interactive Test Bank</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --success: #059669;
+      --danger: #e11d48;
+      --warning: #d97706;
+    }
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #6366f1;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      transition: background-color 0.22s ease, color 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.04), 0 1px 2px -1px rgba(15, 23, 42, 0.04);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+    /* Dark Mode Overrides for Tailwind Utility Classes */
+    html.dark header {
+      background-color: rgba(17, 24, 39, 0.94) !important;
+      border-color: var(--border) !important;
+    }
+    html.dark .bg-white,
+    html.dark .bg-white\/80 {
+      background-color: var(--surface) !important;
+    }
+    html.dark .ref-badge {
+      background-color: #1e293b !important;
+      color: #e2e8f0 !important;
+      border-color: #475569 !important;
+    }
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-50\/50,
+    html.dark .bg-slate-50\/70,
+    html.dark .bg-slate-100 {
+      background-color: var(--surface-2) !important;
+    }
+    html.dark .bg-slate-200,
+    html.dark .bg-slate-200\/80 {
+      background-color: #334155 !important;
+    }
+    html.dark .text-slate-900,
+    html.dark .text-slate-800 {
+      color: var(--text) !important;
+    }
+    html.dark .text-slate-700,
+    html.dark .text-slate-600 {
+      color: #cbd5e1 !important;
+    }
+    html.dark .text-slate-500,
+    html.dark .text-slate-400 {
+      color: var(--text-muted) !important;
+    }
+    html.dark .border-slate-200,
+    html.dark .border-slate-100 {
+      border-color: var(--border) !important;
+    }
+    html.dark .hover\:bg-slate-50:hover,
+    html.dark .hover\:bg-slate-200:hover {
+      background-color: #263349 !important;
+    }
+    html.dark .stat-card-emerald {
+      background-color: rgba(16, 185, 129, 0.12) !important;
+      border-color: rgba(16, 185, 129, 0.35) !important;
+    }
+    html.dark .stat-card-rose {
+      background-color: rgba(244, 63, 94, 0.12) !important;
+      border-color: rgba(244, 63, 94, 0.35) !important;
+    }
+    html.dark .stat-card-indigo {
+      background-color: rgba(99, 102, 241, 0.14) !important;
+      border-color: rgba(99, 102, 241, 0.38) !important;
+    }
+    html.dark .bg-indigo-50,
+    html.dark .bg-indigo-50\/70 {
+      background-color: rgba(99, 102, 241, 0.16) !important;
+    }
+    html.dark .border-indigo-200 {
+      border-color: rgba(99, 102, 241, 0.4) !important;
+    }
+    html.dark .text-indigo-700,
+    html.dark .text-indigo-600,
+    html.dark .text-indigo-950 {
+      color: #a5b4fc !important;
+    }
+    html.dark .bg-emerald-50\/70,
+    html.dark .bg-emerald-50\/80 {
+      background-color: rgba(16, 185, 129, 0.15) !important;
+    }
+    html.dark .bg-emerald-100,
+    html.dark .bg-emerald-100\/80 {
+      background-color: rgba(16, 185, 129, 0.22) !important;
+    }
+    html.dark .text-emerald-700,
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-950 {
+      color: #6ee7b7 !important;
+    }
+    html.dark .bg-rose-50,
+    html.dark .bg-rose-50\/30,
+    html.dark .bg-rose-50\/70,
+    html.dark .bg-rose-50\/80 {
+      background-color: rgba(244, 63, 94, 0.15) !important;
+    }
+    html.dark .bg-rose-100,
+    html.dark .bg-rose-100\/80 {
+      background-color: rgba(244, 63, 94, 0.22) !important;
+    }
+    html.dark .text-rose-700,
+    html.dark .text-rose-800,
+    html.dark .text-rose-900,
+    html.dark .text-rose-950 {
+      color: #fda4af !important;
+    }
+    html.dark .bg-amber-50 {
+      background-color: rgba(245, 158, 11, 0.16) !important;
+    }
+    html.dark .text-amber-900,
+    html.dark .text-amber-800,
+    html.dark .text-amber-700 {
+      color: #fcd34d !important;
+    }
+    html.dark .bg-purple-50 {
+      background-color: rgba(168, 85, 247, 0.18) !important;
+    }
+    html.dark .text-purple-700 {
+      color: #d8b4fe !important;
+    }
+    html.dark .bg-sky-50 {
+      background-color: rgba(14, 165, 233, 0.18) !important;
+    }
+    html.dark .text-sky-700 {
+      color: #7dd3fc !important;
+    }
+    html.dark .bg-teal-50 {
+      background-color: rgba(20, 184, 166, 0.18) !important;
+    }
+    html.dark .text-teal-700 {
+      color: #5eead4 !important;
+    }
+    .option-btn {
+      min-height: 44px;
+      transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--surface-2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <!-- Brand & Course Info -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-lg shrink-0 shadow-sm">
+            BI
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 tracking-tight truncate">
+              BIS401: Business Intelligence in Practice
+            </h1>
+            <p class="text-[11px] sm:text-xs text-slate-500 truncate">
+              Dr. Shady A. Abdelmoneim • Helwan National University
+            </p>
+          </div>
+        </div>
+
+        <!-- Theme Toggle & Timed Exam Box -->
+        <div class="flex items-center gap-2 shrink-0">
+          <!-- Timer Box (visible in Exam Mode) -->
+          <div id="exam-timer-controls" class="hidden items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl">
+            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="timer-display" class="font-mono text-sm font-bold text-amber-900">60:00</span>
+            <select id="timer-duration" onchange="changeTimerDuration()" aria-label="Exam Duration" class="text-xs bg-white border border-amber-300 rounded-lg px-1.5 py-1 text-slate-700 font-medium focus:outline-none">
+              <option value="30">30m</option>
+              <option value="45">45m</option>
+              <option value="60" selected>60m</option>
+              <option value="90">90m</option>
+            </select>
+            <button id="btn-submit-exam" onclick="submitExam()" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+              Submit Exam
+            </button>
+          </div>
+
+          <!-- Prominent Dark / Light Mode Toggle Button -->
+          <button id="btn-theme-toggle" onclick="toggleTheme()" type="button" aria-label="Toggle Dark or Light Mode"
+            class="min-h-[38px] px-3.5 py-1.5 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition flex items-center gap-2 shadow-xs">
+            <svg id="icon-moon" class="w-4 h-4 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <svg id="icon-sun" class="hidden w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span id="theme-label">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Retry Mode Banner (Shown when practicing wrong answers) -->
+    <div id="retry-banner" class="hidden rounded-2xl bg-rose-50 border border-rose-200 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 fade-in">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-sm font-bold text-rose-900">Focused Retry Mode: Wrong Answers Only</h2>
+          <p id="retry-banner-sub" class="text-xs text-rose-700">Re-attempting missed questions to achieve 100% mastery.</p>
+        </div>
+      </div>
+      <button onclick="exitRetryMode()" class="px-3.5 py-2 rounded-xl bg-white border border-rose-300 text-rose-800 hover:bg-rose-100 text-xs font-semibold transition self-start sm:self-auto">
+        Exit Retry Mode
+      </button>
+    </div>
+
+    <!-- Unified Performance Dashboard & Lecture Breakdown Card -->
+    <section aria-label="Performance Dashboard and Study Modes" class="glass-card rounded-2xl p-5 sm:p-6 space-y-6">
+      <!-- Top Header inside Dashboard Card -->
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div class="space-y-1.5">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+            Complete Course Assessment • 50 Verified Questions (25 MCQs + 25 T/F)
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight pt-1">
+            Performance Dashboard &amp; Study Modes
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500">
+            Every question includes instant verification, detailed rationale, and exact lecture slide references.
+          </p>
+        </div>
+
+        <!-- Secondary Mode & Reset Controls mirroring screenshot top-right -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200" role="group">
+            <button id="btn-dash-study" onclick="setMode('study')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white shadow-sm">
+              Study Mode
+            </button>
+            <button id="btn-dash-exam" onclick="setMode('exam')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
+              Timed Exam Mode
+            </button>
+          </div>
+          <button onclick="openResetModal()" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Colored Stat Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Card 1: Total Score -->
+        <div class="rounded-xl p-4 border border-slate-200 bg-slate-50/70">
+          <p class="text-xs font-semibold text-slate-500">Total Score</p>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="stat-correct" class="text-3xl font-extrabold text-slate-900">0</span>
+            <span class="text-sm font-semibold text-slate-400">/ 50</span>
+          </div>
+          <p id="stat-answered-sub" class="text-xs text-slate-500 mt-2">0% Completed (0/50)</p>
+        </div>
+
+        <!-- Card 2: Correct Answers -->
+        <div class="stat-card-emerald rounded-xl p-4 border border-emerald-200 bg-emerald-50/70">
+          <p class="text-xs font-semibold text-emerald-700">Correct Answers</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="stat-correct-box" class="text-3xl font-extrabold text-emerald-600">0</span>
+            <span id="stat-accuracy" class="text-xs font-bold text-emerald-600">(0% Acc.)</span>
+          </div>
+          <p class="text-xs text-emerald-700/80 mt-2">Verified mastery</p>
+        </div>
+
+        <!-- Card 3: Incorrect Answers -->
+        <div class="stat-card-rose rounded-xl p-4 border border-rose-200 bg-rose-50/70">
+          <p class="text-xs font-semibold text-rose-700">Incorrect Answers</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="stat-incorrect" class="text-3xl font-extrabold text-rose-600">0</span>
+            <span class="text-xs font-bold text-rose-600">to review</span>
+          </div>
+          <button id="btn-quick-wrong" onclick="switchView('wrong-report')" class="text-xs font-semibold text-rose-600 underline hover:opacity-80 mt-2 inline-block">
+            View Wrong Report →
+          </button>
+        </div>
+
+        <!-- Card 4: Remaining -->
+        <div class="stat-card-indigo rounded-xl p-4 border border-indigo-200 bg-indigo-50/70">
+          <p class="text-xs font-semibold text-indigo-700">Remaining</p>
+          <div class="mt-2 flex items-baseline gap-2">
+            <span id="stat-remaining" class="text-3xl font-extrabold text-indigo-600">50</span>
+            <span class="text-xs font-bold text-indigo-600">questions</span>
+          </div>
+          <p class="text-xs text-indigo-700/80 mt-2">25 MCQ • 25 T/F</p>
+        </div>
+      </div>
+
+      <!-- Integrated Performance Breakdown by Lecture / Chapter -->
+      <div class="space-y-3 pt-1">
+        <p class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+          PERFORMANCE BREAKDOWN BY LECTURE / CHAPTER
+        </p>
+        <div id="dashboard-lecture-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary View Navigation Tabs -->
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+      <div class="flex flex-wrap gap-2">
+        <button id="tab-quiz" onclick="switchView('quiz')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm transition">
+          Practice Questions
+        </button>
+        <button id="tab-summary" onclick="switchView('summary')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
+          Section Performance Summary
+        </button>
+        <button id="tab-wrong-report" onclick="switchView('wrong-report')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition flex items-center gap-2">
+          <span>Wrong Answers Report</span>
+          <span id="badge-wrong-count" class="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">0</span>
+        </button>
+      </div>
+
+      <!-- Display Layout Toggle (Single Card vs List View) -->
+      <div id="layout-toggle-wrap" class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+        <button id="btn-layout-single" onclick="setLayout('single')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+          Focused Card
+        </button>
+        <button id="btn-layout-all" onclick="setLayout('all')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+          Full List View
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 1: PRACTICE QUESTIONS ==================== -->
+    <div id="view-quiz" class="space-y-5">
+      <!-- Unified Filter & Quick Navigator Card (Matching Screenshot Bottom Card) -->
+      <div class="glass-card rounded-2xl p-5 space-y-5">
+        <!-- Row 1: Lecture Filter Pills -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setLectureFilter('all')" data-lec="all" class="lec-pill px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition shadow-xs">
+            All Lectures (50)
+          </button>
+          <button onclick="setLectureFilter('1')" data-lec="1" class="lec-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Ch. 1: BI &amp; Data Warehousing (18)
+          </button>
+          <button onclick="setLectureFilter('2')" data-lec="2" class="lec-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Ch. 2 Pt. 1: Data Preprocessing (16)
+          </button>
+          <button onclick="setLectureFilter('3')" data-lec="3" class="lec-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            Ch. 2 Pt. 2 / Ch. 3: Descriptive Analysis (16)
+          </button>
+        </div>
+
+        <!-- Row 2: 4-Column Filter Controls with Uppercase Labels -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="space-y-1.5">
+            <label for="filter-type" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              QUESTION TYPE
+            </label>
+            <select id="filter-type" onchange="applyFilters()" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">All Types (25 MCQ + 25 T/F)</option>
+              <option value="MCQ">Multiple Choice (MCQ)</option>
+              <option value="TF">True / False (T/F)</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="filter-difficulty" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              DIFFICULTY LEVEL
+            </label>
+            <select id="filter-difficulty" onchange="applyFilters()" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">All Difficulties (Medium &amp; Hard)</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="filter-status" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              ANSWER STATUS
+            </label>
+            <select id="filter-status" onchange="applyFilters()" class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">All Questions</option>
+              <option value="unanswered">Unanswered Only</option>
+              <option value="incorrect">Incorrect Only</option>
+              <option value="correct">Correct Only</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="filter-search" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-400">
+              SEARCH TOPIC / KEYWORD
+            </label>
+            <input id="filter-search" type="text" oninput="applyFilters()" placeholder="e.g., DIKW, OLAP, IQR, Z-Score..."
+              class="w-full text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- Row 3: Quick Question Navigator Grid -->
+        <div class="pt-4 border-t border-slate-200">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">
+              QUICK QUESTION NAVIGATOR (CLICK TO JUMP) <span class="font-semibold lowercase tracking-normal ml-1">(<span id="filtered-count-label">50</span> shown)</span>
+            </span>
+            <div class="flex items-center gap-4 text-xs font-medium text-slate-400">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-slate-200 dark:bg-slate-700 inline-block"></span> Unanswered</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span> Correct</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span> Wrong</span>
+            </div>
+          </div>
+          <div id="question-navigator" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Questions Render Area -->
+      <div id="questions-container" class="space-y-4">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Focused Card Bottom Pagination Controls -->
+      <div id="single-pagination-bar" class="glass-card rounded-2xl p-4 flex items-center justify-between gap-4">
+        <button id="btn-prev-q" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:pointer-events-none text-slate-800 text-sm font-semibold transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+          </svg>
+          Previous
+        </button>
+
+        <span id="single-page-indicator" class="text-xs sm:text-sm font-bold text-slate-600">
+          Question 1 of 50
+        </span>
+
+        <button id="btn-next-q" onclick="nextQuestion()" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-white text-sm font-semibold transition flex items-center gap-2">
+          Next
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: SECTION PERFORMANCE SUMMARY ==================== -->
+    <div id="view-summary" class="hidden space-y-6 fade-in">
+      <div class="glass-card rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Lecture & Topic Performance Breakdown</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Track your mastery across each PDF lecture and question format.</p>
+          </div>
+          <button onclick="switchView('quiz')" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition self-start">
+            Back to Questions
+          </button>
+        </div>
+
+        <div id="section-summary-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Question Type & Difficulty Breakdown -->
+        <div class="mt-6 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4" id="type-difficulty-summary">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: WRONG ANSWERS REPORT ==================== -->
+    <div id="view-wrong-report" class="hidden space-y-6 fade-in">
+      <div class="glass-card rounded-2xl p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 class="text-lg font-extrabold text-slate-900">Wrong Answers Report</h2>
+              <span id="report-wrong-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700">0 Incorrect</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">
+              Review every question you missed along with your selected answer, the verified correct answer, detailed explanation, and exact PDF page citation.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button id="btn-start-retry" onclick="startRetryWrongAnswers()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:pointer-events-none text-white text-xs font-bold transition shadow-sm flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              Retry Wrong Answers
+            </button>
+          </div>
+        </div>
+
+        <div id="wrong-answers-list" class="mt-6 space-y-4">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No native confirm/alert) -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <div class="w-11 h-11 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center mb-4">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Reset All Test Bank Progress?</h3>
+      <p class="text-sm text-slate-600 mt-1.5">
+        This will clear all 50 recorded answers, reset your accuracy score, and clear your Wrong Answers Report.
+      </p>
+      <div class="mt-6 flex justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition">
+          Cancel
+        </button>
+        <button onclick="confirmReset()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">
+          Yes, Reset Everything
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast-box" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2.5 fade-in">
+    <span id="toast-icon" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Action completed</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // COMPLETE 50-QUESTION VERIFIED TEST BANK (25 MCQs + 25 True/False)
+    // Strictly grounded in:
+    //   1. ch1.pdf (65 pages)
+    //   2. Chapter 02 - Part 01 - Data Preprocessing _ Business Intelligence Course (1).pptx
+    //   3. Chapter 03 - Descriptive analysis Business Intelligence Course -_compressed.pdf (73 pages)
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== LECTURE 1: ch1.pdf (18 Questions: 9 MCQ + 9 T/F) ====================
+      {
+        id: 1,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Decision Levels & BI Roles",
+        type: "MCQ",
+        difficulty: "Medium",
+        question: "In the organizational decision-making pyramid, which decision level focuses on medium-term goals, resource allocation, and departmental efficiency, typically involving managers who use BI reports and dashboards to monitor KPIs?",
+        options: [
+          "Strategic Decisions",
+          "Tactical Decisions",
+          "Operational Decisions",
+          "Transactional Decisions"
+        ],
+        answer: 1,
+        explanation: "Tactical decisions focus on medium-term goals, resource allocation, and departmental efficiency, typically made by managers using BI reports, dashboards, and trend analysis to monitor KPIs. Strategic decisions are long-term (executives), while operational decisions are day-to-day (employees/frontline managers).",
+        reference: "ch1.pdf — Page 15 (Decision Levels & BI Roles)"
+      },
+      {
+        id: 2,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Definitions of BI",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "Which scholar/pioneer originally popularized the term 'Business Intelligence' in 1989 as an umbrella term describing concepts and methods to improve business decision-making using fact-based support systems?",
+        options: [
+          "Bill Inmon",
+          "Howard Dresner",
+          "Solomon Negash",
+          "Russell Ackoff"
+        ],
+        answer: 1,
+        explanation: "Howard Dresner (1989), a Gartner analyst, popularized Business Intelligence as an umbrella term to describe concepts and methods to improve business decision making by using fact-based support systems. Bill Inmon defined the Data Warehouse, Negash (2004) defined BI combining data gathering/storage/knowledge management, and Ackoff formalized the DIKW hierarchy.",
+        reference: "ch1.pdf — Page 18 (Definitions of BI)"
+      },
+      {
+        id: 3,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Evolution of BI",
+        type: "MCQ",
+        difficulty: "Medium",
+        question: "During which decade in the evolution of Business Intelligence did Data Warehousing, OLAP (Online Analytical Processing), and Executive Information Systems (EIS) become mainstream?",
+        options: [
+          "1970s",
+          "1980s",
+          "1990s",
+          "2010s"
+        ],
+        answer: 2,
+        explanation: "In the 1990s (BI 1.0), Data Warehousing, OLAP, and Executive Information Systems became mainstream. The 1970s featured static reporting/MIS, the 1980s introduced early DSS and Dresner's term, the 2000s introduced self-service BI/dashboards, and the 2010s brought Big Data, Cloud BI, AI/ML, and predictive analytics.",
+        reference: "ch1.pdf — Page 23 (Evolution of BI)"
+      },
+      {
+        id: 4,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "DIKW Pyramid",
+        type: "MCQ",
+        difficulty: "Medium",
+        question: "According to the DIKW Pyramid presented in Chapter 1, what transforms 'Information' into 'Knowledge'?",
+        options: [
+          "Organizing and structuring raw symbols into formatted tables",
+          "Understanding patterns, relationships, and rules within the information",
+          "Applying ethical judgment and strategic foresight to long-term policy",
+          "Collecting raw sensor readings directly from operational databases"
+        ],
+        answer: 1,
+        explanation: "In the DIKW Pyramid, Data consists of raw facts/observations; Information is data given context and meaning; Knowledge is derived by understanding patterns, relationships, and rules (e.g., recognizing seasonal demand trends); and Wisdom is applying knowledge to make sound strategic decisions.",
+        reference: "ch1.pdf — Pages 29–31 (DIKW Pyramid)"
+      },
+      {
+        id: 5,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Types of Analytics",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "A retail enterprise uses optimization models and simulation algorithms not only to forecast next quarter's inventory shortages, but also to automatically recommend the optimal reorder quantities and warehouse routing to minimize holding costs. Which level of analytics is this?",
+        options: [
+          "Descriptive Analytics",
+          "Diagnostic Analytics",
+          "Predictive Analytics",
+          "Prescriptive Analytics"
+        ],
+        answer: 3,
+        explanation: "Prescriptive Analytics answers 'What should we do?' by using optimization, simulation, and decision rules to recommend specific actions. Descriptive answers 'What happened?', Diagnostic answers 'Why did it happen?', and Predictive answers 'What will happen?'.",
+        reference: "ch1.pdf — Pages 33–35 (Types of Analytics)"
+      },
+      {
+        id: 6,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "OLTP vs. OLAP",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "Which of the following accurately contrasts OLTP systems with OLAP systems?",
+        options: [
+          "OLTP uses denormalized star schemas optimized for complex aggregations, whereas OLAP uses highly normalized 3NF schemas for fast inserts.",
+          "OLTP handles day-to-day atomic transactions with sub-second response times, whereas OLAP handles historical, multidimensional analytical queries.",
+          "OLTP stores multi-year historical data for strategic executives, whereas OLAP stores only current volatile operational records.",
+          "OLTP relies exclusively on columnar storage, whereas OLAP relies exclusively on row-oriented storage."
+        ],
+        answer: 1,
+        explanation: "OLTP (Online Transaction Processing) supports day-to-day operational transactions (inserts/updates/deletes) using normalized (3NF) row-oriented tables. OLAP (Online Analytical Processing) supports complex multidimensional analytical queries over historical data using denormalized Star/Snowflake schemas and often columnar storage.",
+        reference: "ch1.pdf — Pages 38–42 (OLTP vs. OLAP & Storage Architectures)"
+      },
+      {
+        id: 7,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Data Warehouse Properties (Inmon)",
+        type: "MCQ",
+        difficulty: "Medium",
+        question: "According to Bill Inmon's classic definition, a Data Warehouse is a 'subject-oriented, integrated, time-variant, and non-volatile' collection of data. What does the 'non-volatile' characteristic specifically mean?",
+        options: [
+          "Data is organized around major business subjects such as Customers, Products, and Sales rather than applications.",
+          "Data from disparate operational sources is standardized into consistent naming conventions and units.",
+          "Once data is loaded into the data warehouse, it is read-only and is not overwritten or deleted during normal operations.",
+          "Every record in the data warehouse is associated with a specific point or period in time."
+        ],
+        answer: 2,
+        explanation: "Non-volatile means that once data enters the Data Warehouse, it is stable and read-only—historical snapshots are preserved rather than overwritten or deleted as operational transactions change.",
+        reference: "ch1.pdf — Page 43 (Data Warehouse Definition & Characteristics)"
+      },
+      {
+        id: 8,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Data Warehouse Architecture",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "In the standard multi-tier Data Warehouse architecture, which tier houses the OLAP Server (such as ROLAP or MOLAP) that presents multidimensional views of data to front-end query and reporting tools?",
+        options: [
+          "Tier 0 (Data Sources & Staging)",
+          "Tier 1 (Bottom Tier — Data Warehouse Server & ETL)",
+          "Tier 2 (Middle Tier — OLAP Server)",
+          "Tier 3 (Top Tier — Front-End Client Tools)"
+        ],
+        answer: 2,
+        explanation: "In the multi-tier Data Warehouse architecture: Tier 0 contains operational data sources; Tier 1 (Bottom Tier) is the relational Data Warehouse server populated via ETL; Tier 2 (Middle Tier) is the OLAP server (ROLAP/MOLAP); and Tier 3 (Top Tier) contains front-end BI client tools (dashboards, reporting, data mining).",
+        reference: "ch1.pdf — Pages 45–47 (Data Warehouse Multi-Tier Architecture)"
+      },
+      {
+        id: 9,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Nature of Data & Data Roles",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "In the classification of the 'Nature of Data', which of the following is an example of Dependency-Oriented Data rather than Nondependency-Oriented Data?",
+        options: [
+          "Independent customer demographic records stored in a flat relational table",
+          "Time-series stock prices and spatial/graph network relationships where observations depend on order or connections",
+          "Unordered transactional invoices with no temporal or structural linkage",
+          "A static lookup table of country ISO codes"
+        ],
+        answer: 1,
+        explanation: "Nondependency-oriented data assumes records are independent (e.g., standard multidimensional/tabular records), whereas Dependency-oriented data exhibits explicit dependencies among items—such as time-series data (temporal dependency), spatial data, text sequences, and graph/network data.",
+        reference: "ch1.pdf — Pages 48–52 (Nature of Data)"
+      },
+      {
+        id: 10,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Operational vs. Strategic Decisions",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: Operational decisions are typically repetitive, short-term, day-to-day choices (such as approving a credit card transaction or reordering low stock) that require real-time or near-real-time operational data.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Operational decisions are routine, high-frequency, day-to-day actions handled by frontline staff or automated systems using real-time operational data.",
+        reference: "ch1.pdf — Page 15 (Decision Levels)"
+      },
+      {
+        id: 11,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "BI Scope & Components",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: Business Intelligence is solely a single software application for creating charts, rather than an end-to-end architecture combining data gathering, data storage, knowledge management, and analytical tools.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. As defined by Negash (2004) and the BI architecture framework, BI is a comprehensive set of architectures, processes, data gathering/ETL, data warehousing, knowledge management, and analytical applications.",
+        reference: "ch1.pdf — Pages 18–21 (Definitions & Components of BI)"
+      },
+      {
+        id: 12,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "BI Applications",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: Real-time anomaly detection in banking (fraud detection) and dynamic pricing in airlines/e-commerce are practical real-world applications of Business Intelligence and Analytics.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Chapter 1 highlights real-world BI applications across industries, including fraud detection in financial services, dynamic pricing in airlines/retail, customer churn prediction, and supply chain optimization.",
+        reference: "ch1.pdf — Pages 25–27 (Real-World BI Applications)"
+      },
+      {
+        id: 13,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Diagnostic Analytics",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: Diagnostic Analytics primarily answers the question 'What will happen in the future?' by training supervised machine learning forecasting models.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. Diagnostic Analytics answers 'Why did it happen?' using drill-down, root-cause analysis, and correlations. 'What will happen?' is answered by Predictive Analytics.",
+        reference: "ch1.pdf — Pages 33–34 (Types of Analytics)"
+      },
+      {
+        id: 14,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "BI Process Lifecycle",
+        type: "TF",
+        difficulty: "Hard",
+        question: "True or False: In the BI Process lifecycle, the loop closes only when insights derived from analysis are communicated and acted upon in business decisions, generating new operational data for future cycles.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. The BI process is iterative: Data Sources → Data Integration/ETL → Data Warehouse → Analysis & Visualization → Actionable Decision Making, which in turn generates new operational data.",
+        reference: "ch1.pdf — Pages 36–37 (The BI Process)"
+      },
+      {
+        id: 15,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Columnar vs. Row Storage",
+        type: "TF",
+        difficulty: "Hard",
+        question: "True or False: Columnar storage in analytical databases (OLAP) improves query performance and compression ratios because analytical queries typically scan a few specific columns across millions of rows rather than reading every attribute of a single record.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Column-oriented storage stores values of the same column contiguously on disk, drastically reducing I/O for aggregate queries (like SUM or AVG on a single column) and achieving superior compression due to uniform data types.",
+        reference: "ch1.pdf — Page 41 (Row-Oriented vs. Column-Oriented Storage)"
+      },
+      {
+        id: 16,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Dimensional Modeling (Star Schema)",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: In a dimensional Star Schema, a central Fact Table containing quantitative metrics (such as Sales Amount and Quantity Sold) is surrounded by denormalized Dimension Tables (such as Time, Product, and Store).",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. A Star Schema places quantitative measurements and foreign keys in a central Fact Table joined directly to denormalized Dimension Tables, simplifying analytical queries and reducing join complexity.",
+        reference: "ch1.pdf — Page 42 (3NF vs. Dimensional Modeling)"
+      },
+      {
+        id: 17,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "ETL vs. ELT",
+        type: "TF",
+        difficulty: "Hard",
+        question: "True or False: In traditional on-premise Data Warehousing, ETL transforms data on a dedicated staging server before loading it into the warehouse, whereas modern cloud Data Warehouses frequently use ELT to load raw data first and transform it inside the warehouse engine.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Traditional ETL transforms data prior to loading to protect limited warehouse compute, while modern scalable cloud data platforms leverage ELT by loading raw data directly into the warehouse/lakehouse and transforming it using massive parallel compute.",
+        reference: "ch1.pdf — Pages 44–46 (ETL & Data Integration)"
+      },
+      {
+        id: 18,
+        lecture: "1",
+        lectureTitle: "Ch. 01: Overview of BI & Data Warehousing",
+        topic: "Data Roles",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: A Data Engineer is primarily responsible for building and maintaining reliable data pipelines, ETL/ELT workflows, and storage infrastructure, whereas a BI Analyst focuses on dashboards, KPI reporting, and translating business questions into insights.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Chapter 1 distinguishes modern data roles: Data Engineers build data pipelines and architectures, Data/BI Analysts create reports, dashboards, and descriptive/diagnostic insights, and Data Scientists build advanced predictive/ML models.",
+        reference: "ch1.pdf — Pages 58–61 (Data Roles in BI)"
+      },
+
+      // ==================== LECTURE 2: Chapter 02 - Part 01 Data Preprocessing (16 Questions: 8 MCQ + 8 T/F) ====================
+      {
+        id: 19,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Simple Taxonomy of Data",
+        type: "MCQ",
+        difficulty: "Medium",
+        question: "In the 'Simple Taxonomy of Data' (Figure 2.2) presented in Chapter 2 Part 1, structured data is divided into Categorical and Numerical types. How is Categorical data further subdivided?",
+        options: [
+          "Discrete and Continuous",
+          "Interval and Ratio",
+          "Nominal and Ordinal",
+          "Univariate and Multivariate"
+        ],
+        answer: 2,
+        explanation: "According to the Simple Taxonomy of Data, Structured Data splits into Categorical (Nominal and Ordinal) and Numerical (Discrete and Continuous).",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slide 9: Simple Taxonomy of Data"
+      },
+      {
+        id: 20,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Data Quality Dimensions",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "A customer table contains two separate records for the same individual ('Ahmed Ali' with ID 101 and 'Ahmed M. Ali' with ID 102) and lists a registration date of '2026-02-30' (an invalid calendar date). Which two Data Quality dimensions are violated here?",
+        options: [
+          "Timeliness and Completeness",
+          "Uniqueness and Validity",
+          "Completeness and Timeliness",
+          "Accuracy and Timeliness"
+        ],
+        answer: 1,
+        explanation: "Duplicate records for the same entity violate Uniqueness (no duplicate records), while an impossible date ('2026-02-30') violates Validity (conformance to defined formats, rules, and domains). The 6 Data Quality dimensions are Accuracy, Completeness, Consistency, Validity, Uniqueness, and Timeliness.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 14–15: Data Quality Dimensions"
+      },
+      {
+        id: 21,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Missing Data Mechanisms (Rubin 1976)",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "In a medical survey, high-income respondents intentionally refuse to disclose their annual income, so the probability that 'Income' is missing depends directly on the unobserved value of 'Income' itself. According to Rubin's (1976) classification, what missing data mechanism is this?",
+        options: [
+          "MCAR (Missing Completely at Random)",
+          "MAR (Missing at Random)",
+          "MNAR (Missing Not at Random)",
+          "MAR-X (Missing at Random by Covariate)"
+        ],
+        answer: 2,
+        explanation: "When the probability of missingness depends on the unobserved missing value itself (e.g., high earners hiding their income, or failing students hiding their exam grades), the mechanism is MNAR (Missing Not at Random). MCAR means missingness is unrelated to any observed or unobserved data; MAR means missingness depends only on other observed variables.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 21–24: Missing Data Mechanisms (MCAR, MAR, MNAR)"
+      },
+      {
+        id: 22,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Missing Data Handling Algorithms",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "Which advanced missing-data imputation technique iteratively models each incomplete variable as a function of other variables across multiple imputed datasets, preserving uncertainty and multivariate relationships better than single mean imputation?",
+        options: [
+          "Listwise Deletion (Complete-Case Analysis)",
+          "Column Deletion",
+          "MICE (Multiple Imputation by Chained Equations)",
+          "Global Constant Replacement"
+        ],
+        answer: 2,
+        explanation: "MICE (Multiple Imputation by Chained Equations) is an advanced iterative imputation algorithm that predicts missing values for each variable using regression models conditioned on other variables across multiple cycles, preserving variance and relationships.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slide 28: Missing Data Algorithms"
+      },
+      {
+        id: 23,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Outlier Detection via IQR Method",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "Given a dataset where the first quartile is Q1 = 42 and the third quartile is Q3 = 54, what is the upper fence (threshold) above which observations are flagged as outliers according to the standard IQR method?",
+        options: [
+          "60",
+          "66",
+          "72",
+          "81"
+        ],
+        answer: 2,
+        explanation: "First compute IQR = Q3 - Q1 = 54 - 42 = 12. The upper fence is Q3 + 1.5 × IQR = 54 + 1.5(12) = 54 + 18 = 72. Any observation strictly greater than 72 (or below Q1 - 1.5 × IQR = 24) is flagged as an outlier.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 42–49: IQR Outlier Detection Method"
+      },
+      {
+        id: 24,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Normalization (Z-Score Standardization)",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "In the Z-Score Standardization lecture example with values X = [40, 50, 60, 70, 80] (where mean μ = 60 and standard deviation σ ≈ 14.14), what is the standardized Z-score for X = 80?",
+        options: [
+          "+1.00",
+          "+1.41",
+          "+2.00",
+          "+0.80"
+        ],
+        answer: 1,
+        explanation: "Using Z = (X - μ) / σ = (80 - 60) / 14.142 = 20 / 14.142 ≈ +1.41. Note that Z-score standardization transforms data to have a mean of 0 and a standard deviation of 1.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 58–59: Z-Score Standardization"
+      },
+      {
+        id: 25,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Discretization (Binning)",
+        type: "MCQ",
+        difficulty: "Medium",
+        question: "How does Equal-Frequency (Quantile) Binning differ from Equal-Width Binning when discretizing continuous numerical attributes?",
+        options: [
+          "Equal-Frequency divides the value range into intervals of identical mathematical width, whereas Equal-Width puts the exact same number of records in every bin.",
+          "Equal-Frequency partitions sorted records so that each bin contains approximately the same number of data points, whereas Equal-Width divides the [Min, Max] range into intervals of equal size.",
+          "Equal-Frequency can only be applied to nominal text attributes, whereas Equal-Width applies to continuous numbers.",
+          "Equal-Frequency always produces exactly two bins, whereas Equal-Width produces ten bins."
+        ],
+        answer: 1,
+        explanation: "Equal-Width binning divides the range (Max - Min) into k intervals of equal width W = (Max - Min)/k (which can lead to uneven counts if data is skewed). Equal-Frequency binning places approximately N/k observations into each bin, handling skewed distributions more evenly.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 60–63: Discretization (Equal-Width & Equal-Frequency Binning)"
+      },
+      {
+        id: 26,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Data Similarity & Distance Measures",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "Given Point A = (2, 4, 5) and Point B = (5, 8, 1) from the lecture example, what are the Manhattan Distance (L1 Norm) and Euclidean Distance (L2 Norm) between A and B?",
+        options: [
+          "Manhattan = 11, Euclidean = √41 (≈ 6.40)",
+          "Manhattan = 9, Euclidean = √25 (5.00)",
+          "Manhattan = 11, Euclidean = √25 (5.00)",
+          "Manhattan = 7, Euclidean = √41 (≈ 6.40)"
+        ],
+        answer: 0,
+        explanation: "Differences: |2-5|=3, |4-8|=4, |5-1|=4. Manhattan Distance (L1) = 3 + 4 + 4 = 11. Euclidean Distance (L2) = √(3² + 4² + 4²) = √(9 + 16 + 16) = √41 ≈ 6.40.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 64–67: Euclidean & Manhattan Distance Calculation"
+      },
+      {
+        id: 27,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Exploratory Data Analysis (EDA)",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: Exploratory Data Analysis (EDA) is performed prior to formal modeling to summarize main dataset characteristics, uncover anomalies/outliers, check assumptions, and guide data cleaning decisions.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. EDA uses numerical summaries and visual graphics (univariate and multivariate, graphical and non-graphical) to understand data distributions, spot missingness or outliers, and verify assumptions before modeling.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 10–13: Exploratory Data Analysis (EDA)"
+      },
+      {
+        id: 28,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Data Quality: Consistency vs. Accuracy",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: In Data Quality management, 'Consistency' ensures that data values do not contradict each other across different tables or systems (e.g., a customer's total order count matches the sum of their order records).",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Consistency measures whether data is uniform and non-contradictory across multiple databases, tables, or representations.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 14–15: Data Quality Dimensions"
+      },
+      {
+        id: 29,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Missing Data: MAR Mechanism",
+        type: "TF",
+        difficulty: "Hard",
+        question: "True or False: If male survey respondents are significantly less likely to answer a mental health question than female respondents, but missingness does not depend on the mental health score itself once gender is controlled for, the data is Missing at Random (MAR).",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Under MAR (Missing at Random), the probability that a value is missing depends solely on other observed variables in the dataset (here, Gender) and not on the unobserved value itself.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 21–24: MCAR, MAR, MNAR"
+      },
+      {
+        id: 30,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Listwise Deletion Trade-offs",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: Listwise deletion removes any entire row containing at least one missing value; while simple, it can severely reduce sample size and introduce bias if the data are not Missing Completely at Random (MCAR).",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Listwise deletion (complete-case analysis) discards entire records with any missing field, which shrinks sample size and biases estimates whenever missingness is MAR or MNAR.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 25–28: Missing Data Deletion vs. Imputation"
+      },
+      {
+        id: 31,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Outlier Treatment: Trimming vs. Transformation",
+        type: "TF",
+        difficulty: "Hard",
+        question: "True or False: Applying a mathematical transformation such as Log transformation or Box-Cox transformation can compress extreme right-skewed values and reduce the impact of outliers without deleting valid observations.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Chapter 2 Part 1 outlines three main outlier handling strategies: (1) Trimming/Deletion (for true errors), (2) Data Transformation (Log, Box-Cox, Yeo-Johnson) to reduce skewness while retaining records, and (3) Imputation/Winsorization.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 50–51: Outlier Handling Methods"
+      },
+      {
+        id: 32,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Data Integration Challenges",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: During Data Integration (such as merging a CRM database with a Sales ERP system), schema integration and entity identification must resolve naming conflicts (e.g., 'Cust_ID' vs. 'Client_Number') and unit mismatches.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Data Integration combines data from heterogeneous sources into a unified view, requiring schema matching, entity resolution, and resolving unit/coding discrepancies.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slide 52: Data Integration"
+      },
+      {
+        id: 33,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Feature Construction",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: Deriving Body Mass Index (BMI = Weight / Height²) from raw Weight and Height columns is an example of Data Transformation via Attribute/Feature Construction.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Attribute (feature) construction creates new, more informative attributes from existing ones—such as computing BMI from weight and height—to improve analytical and predictive power.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 54–56: Data Transformation & Feature Construction"
+      },
+      {
+        id: 34,
+        lecture: "2",
+        lectureTitle: "Ch. 02 Pt. 1: Data Preprocessing",
+        topic: "Min-Max Normalization Sensitivity",
+        type: "TF",
+        difficulty: "Hard",
+        question: "True or False: Min-Max Normalization rescales features to a fixed interval such as [0, 1], but unlike Z-Score Standardization, it is highly sensitive to extreme outliers because a single extreme maximum compresses all normal values near zero.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Min-Max scaling uses (X - Min)/(Max - Min), so an extreme outlier inflates (Max - Min) and squashes the remaining observations into a tiny sub-interval. Z-Score standardization is much more robust against outliers.",
+        reference: "Chapter 02 - Part 01 (Data Preprocessing) — Slides 57–59: Normalization Techniques"
+      },
+
+      // ==================== LECTURE 3: Chapter 03 Descriptive Analysis (16 Questions: 8 MCQ + 8 T/F) ====================
+      {
+        id: 35,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Properties of the Sample Mean",
+        type: "MCQ",
+        difficulty: "Medium",
+        question: "In descriptive statistics, the sample mean acts as the 'balance point' (fulcrum) of a distribution. What is the exact sum of the deviations of all observations from their sample mean, Σ(xᵢ - x̄)?",
+        options: [
+          "Always equal to 1",
+          "Always equal to n - 1",
+          "Always equal to 0",
+          "Equal to the sample standard deviation s"
+        ],
+        answer: 2,
+        explanation: "Because the sample mean is the mathematical center of gravity (fulcrum) of the data, positive deviations above the mean exactly cancel out negative deviations below the mean, so Σ(xᵢ - x̄) = 0 for every dataset.",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 12 & 39–40 (Mean as Balance Point & Sum of Deviations)"
+      },
+      {
+        id: 36,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Skewness & Central Tendency",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "In the CO₂ emissions dataset from Chapter 3, most countries had low emissions around 1–2 metric tons, while a single extreme country (Qatar at 16.9) created a long tail to the right (right-skewed distribution). Which relationship holds between the Mean and Median in a right-skewed distribution?",
+        options: [
+          "Mean < Median, because extreme high values pull the median downward",
+          "Mean > Median, because the mean is sensitive to extreme values in the right tail while the median is resistant",
+          "Mean = Median, because skewness does not affect measures of center",
+          "Mean < Mode < Median"
+        ],
+        answer: 1,
+        explanation: "In a right-skewed (positively skewed) distribution, extreme high values pull the non-resistant Mean toward the right tail, making Mean > Median (in the CO₂ example, Mean = 4.6 vs. Median = 1.8).",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 19–22 (Resistance of Median & Skewed Distributions)"
+      },
+      {
+        id: 37,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Sample Variance Denominator (n - 1)",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "In the formula for sample variance, s² = Σ(xᵢ - x̄)² / (n - 1), why is the sum of squared deviations divided by (n - 1) rather than n?",
+        options: [
+          "To convert squared units back into the original measurement units",
+          "Because once the sample mean x̄ is known, only (n - 1) deviations are free to vary (degrees of freedom), preventing underestimation of population variance",
+          "To ensure that the variance is always smaller than the range",
+          "Because sample variance is only defined for even sample sizes"
+        ],
+        answer: 1,
+        explanation: "Since Σ(xᵢ - x̄) = 0, knowing any (n - 1) deviations automatically determines the nth deviation. Dividing by (n - 1) degrees of freedom yields an unbiased estimator of the population variance σ².",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 41–43 (Sample Variance & Standard Deviation)"
+      },
+      {
+        id: 38,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Empirical Rule (68-95-99.7)",
+        type: "MCQ",
+        difficulty: "Medium",
+        question: "For a bell-shaped (approximately normal) distribution with a sample mean of x̄ = 70 and a sample standard deviation of s = 5, approximately what percentage of observations fall between 60 and 80 according to the Empirical Rule?",
+        options: [
+          "68%",
+          "95%",
+          "99.7% (nearly all)",
+          "50%"
+        ],
+        answer: 1,
+        explanation: "The interval [60, 80] corresponds to [70 - 2(5), 70 + 2(5)], which is within ±2 standard deviations of the mean. According to the Empirical Rule, approximately 68% fall within ±1s, 95% within ±2s, and 99.7% (nearly all) within ±3s.",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 50–51 (The Empirical Rule)"
+      },
+      {
+        id: 39,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Z-Score Interpretation",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "A student scores 84 on an exam where the class mean is 72 and the standard deviation is 6. What is the student's Z-score, and how is it interpreted?",
+        options: [
+          "Z = -2.0; the score is 2 standard deviations below the class mean",
+          "Z = +2.0; the score is 2 standard deviations above the class mean",
+          "Z = +12.0; the score is 12 standard deviations above the class mean",
+          "Z = +0.5; the score is half a standard deviation above the class mean"
+        ],
+        answer: 1,
+        explanation: "Z = (x - x̄) / s = (84 - 72) / 6 = 12 / 6 = +2.0. A Z-score measures how many standard deviations an observation lies above (positive) or below (negative) the mean.",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 54–55 (Z-Scores)"
+      },
+      {
+        id: 40,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Limitation of Sample Covariance",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "Why do analysts prefer the Pearson Correlation Coefficient (r) over Sample Covariance (sₓᵧ) when comparing the strength of linear relationships across different pairs of variables?",
+        options: [
+          "Covariance can only detect negative relationships, whereas correlation detects both positive and negative relationships.",
+          "Covariance is scale-dependent (its magnitude changes when measurement units change, e.g., feet to inches), whereas correlation is unit-free and bounded between -1 and +1.",
+          "Covariance requires categorical variables, whereas correlation works on numerical variables.",
+          "Covariance is always equal to zero when two variables are linearly related."
+        ],
+        answer: 1,
+        explanation: "As demonstrated in Chapter 3 (Pages 62–65), Sample Covariance sₓᵧ depends on the units of measurement—converting feet to inches multiplies covariance by 12 even though the underlying relationship is identical. Dividing by sₓ·sᵧ yields Pearson's r, which is dimensionless and strictly bounded in [-1, +1].",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 62–66 (Covariance Scale Dependency vs. Correlation)"
+      },
+      {
+        id: 41,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Pearson Correlation Coefficient Calculation",
+        type: "MCQ",
+        difficulty: "Hard",
+        question: "Given two quantitative variables X and Y with sample covariance sₓᵧ = 11, sample standard deviation sₓ = 1.49, and sample standard deviation sᵧ = 7.93 (from the Stereo Sound Equipment Store example), what is the Pearson Correlation Coefficient r?",
+        options: [
+          "r ≈ +0.11",
+          "r ≈ +0.93",
+          "r ≈ -0.93",
+          "r ≈ +1.49"
+        ],
+        answer: 1,
+        explanation: "Using r = sₓᵧ / (sₓ · sᵧ) = 11 / (1.49 × 7.93) = 11 / 11.8157 ≈ +0.931, indicating a very strong positive linear relationship between commercials aired and sales volume.",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 60–61 & 66–67 (Sample Covariance & Correlation Calculation)"
+      },
+      {
+        id: 42,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Quartiles & Interquartile Range (IQR)",
+        type: "MCQ",
+        difficulty: "Medium",
+        question: "In the Chapter 3 Quartiles example where Q1 = $9.5 billion, Q2 (Median) = $12.5 billion, and Q3 = $15.5 billion, what is the Interquartile Range (IQR) and what proportion of observations does it span?",
+        options: [
+          "IQR = $3.0 billion, spanning the lower 25% of observations",
+          "IQR = $6.0 billion, spanning the middle 50% of observations",
+          "IQR = $25.0 billion, spanning 100% of observations",
+          "IQR = $12.5 billion, spanning the upper 75% of observations"
+        ],
+        answer: 1,
+        explanation: "IQR = Q3 - Q1 = 15.5 - 9.5 = $6.0 billion. Because Q1 is the 25th percentile and Q3 is the 75th percentile, the IQR captures the spread of the middle 50% of the data and is resistant to outliers.",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Page 73 (Measures of Position: Quartiles & IQR)"
+      },
+      {
+        id: 43,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Median Calculation for Even Sample Sizes",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: When a sorted dataset has an even number of observations n (such as n = 12 graduates), the median is calculated as the average of the two middle values at positions n/2 and (n/2) + 1.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. For an even sample size n, the median is the arithmetic mean of the two middle ordered observations (e.g., for n = 12, the average of the 6th and 7th sorted values).",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 17–18 (Median Calculation)"
+      },
+      {
+        id: 44,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Left-Skewed Distribution Properties",
+        type: "TF",
+        difficulty: "Hard",
+        question: "True or False: In a left-skewed (negatively skewed) distribution, extreme low values pull the sample mean downward so that Mean < Median.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. A left-skewed distribution has a long tail to the left (low values), pulling the non-resistant mean below the median (Mean < Median).",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 21–22 (Left-Skewed vs. Right-Skewed Distributions)"
+      },
+      {
+        id: 45,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Same Mean, Different Variability",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: Two distributions (such as Dawson Supply and J.C. Clark Distributors, or University A and University B) can have the exact same sample mean while exhibiting substantially different variability and standard deviations.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Measures of center alone do not describe spread; in Chapter 3, Dawson Supply and J.C. Clark both have a mean delivery time of 10 days, yet J.C. Clark has much greater dispersion.",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 26–33 (Comparing Variability with Equal Means)"
+      },
+      {
+        id: 46,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Range Sensitivity to Outliers",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: The Range (Maximum - Minimum) is considered a resistant measure of spread because it ignores intermediate values and is unaffected by extreme outliers.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. Because the Range depends exclusively on the two most extreme values (Maximum and Minimum), it is highly sensitive (non-resistant) to outliers—as shown when adding a single $12,000 salary jumped the range from $400 to $11,800.",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 35–36 (The Range & Outlier Sensitivity)"
+      },
+      {
+        id: 47,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Standard Deviation Units & Non-Negativity",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: The sample standard deviation s is expressed in the same original units as the data and equals zero if and only if all observations in the sample are identical.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. Taking the square root of sample variance s² restores the original measurement units, and s ≥ 0 with s = 0 occurring exclusively when every observation equals the mean (zero dispersion).",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 43–46 (Properties of Standard Deviation)"
+      },
+      {
+        id: 48,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Empirical Rule Applicability",
+        type: "TF",
+        difficulty: "Hard",
+        question: "True or False: The Empirical Rule (68%–95%–99.7%) applies accurately to any dataset regardless of whether the distribution is heavily skewed or bimodal.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. The Empirical Rule specifically applies to symmetric, bell-shaped (approximately normal) distributions; applying it to heavily skewed or multimodal distributions can yield misleading percentages.",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 50–51 (Conditions for the Empirical Rule)"
+      },
+      {
+        id: 49,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "Pearson Correlation vs. Non-Linear Relationships",
+        type: "TF",
+        difficulty: "Hard",
+        question: "True or False: A Pearson correlation coefficient of r = 0 proves that two variables are completely independent and have no relationship of any kind.",
+        options: ["True", "False"],
+        answer: 1,
+        explanation: "False. Pearson's r measures only the strength and direction of a LINEAR relationship. Two variables can have a strong non-linear (e.g., quadratic/U-shaped) relationship while still yielding r ≈ 0.",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Pages 68–70 (Interpreting Pearson Correlation r)"
+      },
+      {
+        id: 50,
+        lecture: "3",
+        lectureTitle: "Ch. 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+        topic: "50th Percentile Equivalence",
+        type: "TF",
+        difficulty: "Medium",
+        question: "True or False: The second quartile (Q2) and the 50th percentile (P50) are always mathematically identical to the sample Median.",
+        options: ["True", "False"],
+        answer: 0,
+        explanation: "True. By definition, Q2 = P50 = Median, dividing the ordered dataset into two equal halves (50% below and 50% above).",
+        reference: "Chapter 03 - Descriptive analysis.pdf — Page 73 (Quartiles & Percentiles)"
+      }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const STORAGE_KEY = "bis401_test_bank_state_v1";
+    const THEME_STORAGE_KEY = "bis401_theme_pref_v1";
+
+    let state = {
+      answers: {},          // { [questionId]: selectedOptionIndex }
+      mode: "study",        // "study" | "exam"
+      examSubmitted: false,
+      timerSeconds: 3600,
+      timerDuration: 60,
+      view: "quiz",         // "quiz" | "summary" | "wrong-report"
+      layout: "single",     // "single" | "all"
+      lectureFilter: "all", // "all" | "1" | "2" | "3"
+      typeFilter: "all",    // "all" | "MCQ" | "TF"
+      diffFilter: "all",    // "all" | "Medium" | "Hard"
+      statusFilter: "all",  // "all" | "unanswered" | "incorrect" | "correct"
+      searchQuery: "",
+      currentIndex: 0,
+      retryMode: false,
+      retryIds: []
+    };
+
+    let timerInterval = null;
+    let toastTimeout = null;
+
+    // =========================================================================
+    // THEME MANAGEMENT (LIGHT / DARK MODE)
+    // =========================================================================
+    function applyTheme(theme) {
+      const htmlEl = document.documentElement;
+      const moonIcon = document.getElementById("icon-moon");
+      const sunIcon = document.getElementById("icon-sun");
+      const label = document.getElementById("theme-label");
+
+      if (theme === "dark") {
+        htmlEl.classList.add("dark");
+        if (moonIcon) moonIcon.classList.add("hidden");
+        if (sunIcon) sunIcon.classList.remove("hidden");
+        if (label) label.textContent = "Light Mode";
+      } else {
+        htmlEl.classList.remove("dark");
+        if (moonIcon) moonIcon.classList.remove("hidden");
+        if (sunIcon) sunIcon.classList.add("hidden");
+        if (label) label.textContent = "Dark Mode";
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains("dark");
+      const nextTheme = isDark ? "light" : "dark";
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+      } catch (e) {
+        console.warn("Unable to save theme preference:", e);
+      }
+      showToast(nextTheme === "dark" ? "Dark Mode enabled" : "Light Mode enabled");
+    }
+
+    function initTheme() {
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      } catch (e) {
+        console.warn("Unable to read theme preference:", e);
+      }
+      if (savedTheme === "dark" || savedTheme === "light") {
+        applyTheme(savedTheme);
+      } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+        applyTheme("dark");
+      } else {
+        applyTheme("light");
+      }
+    }
+
+    // =========================================================================
+    // PERSISTENCE & INITIALIZATION
+    // =========================================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.warn("Unable to load saved test bank state:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Unable to persist test bank state:", e);
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      const msgEl = document.getElementById("toast-message");
+      if (!box || !msgEl) return;
+      msgEl.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 2600);
+    }
+
+    // =========================================================================
+    // STUDY / EXAM MODE & TIMER
+    // =========================================================================
+    function setMode(newMode) {
+      state.mode = newMode;
+      const btnStudy = document.getElementById("btn-mode-study");
+      const btnExam = document.getElementById("btn-mode-exam");
+      const btnDashStudy = document.getElementById("btn-dash-study");
+      const btnDashExam = document.getElementById("btn-dash-exam");
+      const timerControls = document.getElementById("exam-timer-controls");
+
+      const activeBtnClass = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white shadow-sm";
+      const inactiveBtnClass = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900";
+
+      if (newMode === "study") {
+        if (btnStudy) btnStudy.className = activeBtnClass;
+        if (btnExam) btnExam.className = inactiveBtnClass;
+        if (btnDashStudy) btnDashStudy.className = activeBtnClass;
+        if (btnDashExam) btnDashExam.className = inactiveBtnClass;
+        timerControls.classList.add("hidden");
+        timerControls.classList.remove("flex");
+        stopTimer();
+        showToast("Switched to Study Mode (immediate feedback)");
+      } else {
+        if (btnExam) btnExam.className = activeBtnClass;
+        if (btnStudy) btnStudy.className = inactiveBtnClass;
+        if (btnDashExam) btnDashExam.className = activeBtnClass;
+        if (btnDashStudy) btnDashStudy.className = inactiveBtnClass;
+        timerControls.classList.remove("hidden");
+        timerControls.classList.add("flex");
+        if (!state.examSubmitted) {
+          startTimer();
+        }
+        showToast("Timed Exam Mode started — answers revealed on submit");
+      }
+      saveState();
+      renderAll();
+    }
+
+    function changeTimerDuration() {
+      const mins = parseInt(document.getElementById("timer-duration").value, 10) || 60;
+      state.timerDuration = mins;
+      state.timerSeconds = mins * 60;
+      state.examSubmitted = false;
+      updateTimerDisplay();
+      if (state.mode === "exam") {
+        startTimer();
+      }
+      saveState();
+      renderAll();
+    }
+
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (state.timerSeconds > 0) {
+          state.timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(state.timerSeconds / 60);
+      const secs = state.timerSeconds % 60;
+      const display = document.getElementById("timer-display");
+      if (display) {
+        display.textContent = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+    }
+
+    function submitExam(auto = false) {
+      stopTimer();
+      state.examSubmitted = true;
+      saveState();
+      renderAll();
+      showToast(auto ? "Time expired! Exam submitted automatically." : "Exam submitted! Review your results and explanations.");
+    }
+
+    // =========================================================================
+    // FILTERING & NAVIGATION
+    // =========================================================================
+    function getFilteredQuestions() {
+      return QUESTIONS.filter((q) => {
+        if (state.retryMode && !state.retryIds.includes(q.id)) return false;
+        if (state.lectureFilter !== "all" && q.lecture !== state.lectureFilter) return false;
+        if (state.typeFilter !== "all" && q.type !== state.typeFilter) return false;
+        if (state.diffFilter !== "all" && q.difficulty !== state.diffFilter) return false;
+
+        const userAns = state.answers[q.id];
+        const isAnswered = userAns !== undefined;
+        if (state.statusFilter === "unanswered" && isAnswered) return false;
+        if (state.statusFilter === "correct" && (!isAnswered || userAns !== q.answer)) return false;
+        if (state.statusFilter === "incorrect" && (!isAnswered || userAns === q.answer)) return false;
+
+        if (state.searchQuery && state.searchQuery.trim() !== "") {
+          const term = state.searchQuery.trim().toLowerCase();
+          const haystack = `${q.question} ${q.topic} ${q.lectureTitle} ${q.reference} ${q.options.join(" ")}`.toLowerCase();
+          if (!haystack.includes(term)) return false;
+        }
+
+        return true;
+      });
+    }
+
+    function setLectureFilter(lec) {
+      state.lectureFilter = lec;
+      state.currentIndex = 0;
+      document.querySelectorAll(".lec-pill").forEach((btn) => {
+        if (btn.getAttribute("data-lec") === lec) {
+          btn.className = "lec-pill px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition shadow-xs";
+        } else {
+          btn.className = "lec-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+      });
+      saveState();
+      renderAll();
+    }
+
+    function practiceLecture(lecId) {
+      switchView("quiz");
+      setLectureFilter(lecId);
+      const navEl = document.getElementById("question-navigator");
+      if (navEl) navEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function applyFilters() {
+      state.typeFilter = document.getElementById("filter-type").value;
+      state.diffFilter = document.getElementById("filter-difficulty").value;
+      state.statusFilter = document.getElementById("filter-status").value;
+      const searchInput = document.getElementById("filter-search");
+      state.searchQuery = searchInput ? searchInput.value : "";
+      state.currentIndex = 0;
+      saveState();
+      renderAll();
+    }
+
+    function setLayout(layoutMode) {
+      state.layout = layoutMode;
+      const btnSingle = document.getElementById("btn-layout-single");
+      const btnAll = document.getElementById("btn-layout-all");
+      if (layoutMode === "single") {
+        btnSingle.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
+        btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      } else {
+        btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition";
+        btnSingle.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition";
+      }
+      saveState();
+      renderAll();
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.getElementById("view-quiz").classList.toggle("hidden", viewName !== "quiz");
+      document.getElementById("view-summary").classList.toggle("hidden", viewName !== "summary");
+      document.getElementById("view-wrong-report").classList.toggle("hidden", viewName !== "wrong-report");
+      document.getElementById("layout-toggle-wrap").classList.toggle("hidden", viewName !== "quiz");
+
+      const activeTab = "px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white shadow-sm transition";
+      const inactiveTab = "px-4 py-2 rounded-xl text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition";
+
+      document.getElementById("tab-quiz").className = viewName === "quiz" ? activeTab : inactiveTab;
+      document.getElementById("tab-summary").className = viewName === "summary" ? activeTab : inactiveTab;
+      document.getElementById("tab-wrong-report").className =
+        (viewName === "wrong-report" ? activeTab : inactiveTab) + " flex items-center gap-2";
+
+      saveState();
+      renderAll();
+    }
+
+    function jumpToQuestion(filteredIdx) {
+      state.currentIndex = filteredIdx;
+      if (state.layout === "all") {
+        const filtered = getFilteredQuestions();
+        const targetQ = filtered[filteredIdx];
+        if (targetQ) {
+          const el = document.getElementById(`q-card-${targetQ.id}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      } else {
+        renderQuestions();
+        renderNavigator();
+      }
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestions();
+        renderNavigator();
+      }
+    }
+
+    function nextQuestion() {
+      const filtered = getFilteredQuestions();
+      if (state.currentIndex < filtered.length - 1) {
+        state.currentIndex++;
+        renderQuestions();
+        renderNavigator();
+      }
+    }
+
+    // =========================================================================
+    // ANSWERING & RETRY WRONG ANSWERS
+    // =========================================================================
+    function selectAnswer(questionId, optionIndex) {
+      if (state.mode === "exam" && state.examSubmitted) {
+        showToast("Exam already submitted. Reset or switch to Study Mode to practice.");
+        return;
+      }
+      state.answers[questionId] = optionIndex;
+      saveState();
+      renderAll();
+    }
+
+    function getWrongQuestions() {
+      return QUESTIONS.filter((q) => {
+        const ans = state.answers[q.id];
+        return ans !== undefined && ans !== q.answer;
+      });
+    }
+
+    function startRetryWrongAnswers() {
+      const wrong = getWrongQuestions();
+      if (wrong.length === 0) {
+        showToast("No wrong answers to retry!");
+        return;
+      }
+      state.retryMode = true;
+      state.retryIds = wrong.map((q) => q.id);
+      // Clear previous wrong selections for those questions so user can re-attempt
+      state.retryIds.forEach((id) => {
+        delete state.answers[id];
+      });
+      state.lectureFilter = "all";
+      state.typeFilter = "all";
+      state.diffFilter = "all";
+      state.statusFilter = "all";
+      state.searchQuery = "";
+      state.currentIndex = 0;
+
+      document.getElementById("filter-type").value = "all";
+      document.getElementById("filter-difficulty").value = "all";
+      document.getElementById("filter-status").value = "all";
+      const searchInput = document.getElementById("filter-search");
+      if (searchInput) searchInput.value = "";
+
+      document.getElementById("retry-banner").classList.remove("hidden");
+      document.getElementById("retry-banner-sub").textContent =
+        `Re-attempting ${state.retryIds.length} missed question(s) to achieve 100% mastery.`;
+
+      switchView("quiz");
+      showToast(`Started Retry Mode for ${state.retryIds.length} missed question(s)`);
+    }
+
+    function exitRetryMode() {
+      state.retryMode = false;
+      state.retryIds = [];
+      state.currentIndex = 0;
+      document.getElementById("retry-banner").classList.add("hidden");
+      saveState();
+      renderAll();
+      showToast("Exited Retry Mode");
+    }
+
+    // =========================================================================
+    // RENDERING: STATS, NAVIGATOR, QUESTIONS, SUMMARY & WRONG REPORT
+    // =========================================================================
+    function renderStats() {
+      const total = QUESTIONS.length;
+      let answered = 0;
+      let correct = 0;
+      let incorrect = 0;
+
+      const revealResults = state.mode === "study" || state.examSubmitted;
+
+      QUESTIONS.forEach((q) => {
+        const ans = state.answers[q.id];
+        if (ans !== undefined) {
+          answered++;
+          if (revealResults) {
+            if (ans === q.answer) correct++;
+            else incorrect++;
+          }
+        }
+      });
+
+      const remaining = total - answered;
+      const pct = Math.round((answered / total) * 100);
+      const accuracy = answered > 0 && revealResults ? Math.round((correct / answered) * 100) : 0;
+
+      document.getElementById("stat-correct").textContent = revealResults ? correct : "—";
+      document.getElementById("stat-answered-sub").textContent = `${pct}% Completed (${answered}/${total})`;
+
+      document.getElementById("stat-correct-box").textContent = revealResults ? correct : "—";
+      document.getElementById("stat-accuracy").textContent = revealResults ? `(${accuracy}% Acc.)` : "(Hidden)";
+
+      document.getElementById("stat-incorrect").textContent = revealResults ? incorrect : "—";
+      document.getElementById("stat-remaining").textContent = remaining;
+
+      const wrongCount = revealResults ? incorrect : 0;
+      document.getElementById("badge-wrong-count").textContent = wrongCount;
+
+      // Render Integrated Lecture Cards inside Dashboard
+      const dashCards = document.getElementById("dashboard-lecture-cards");
+      if (dashCards) {
+        const lectures = [
+          { id: "1", title: "Chapter 01: BI & Data Warehousing", source: "ch1.pdf (Pages 1–65)" },
+          { id: "2", title: "Chapter 02 Pt. 1: Data Preprocessing", source: "Chapter 02 - Part 01.pptx" },
+          { id: "3", title: "Chapter 02 Pt. 2 / Ch. 03: Descriptive Analysis", source: "Chapter 03 - Descriptive analysis.pdf" }
+        ];
+
+        dashCards.innerHTML = lectures.map((lec) => {
+          const qs = QUESTIONS.filter((q) => q.lecture === lec.id);
+          const lecAnswered = qs.filter((q) => state.answers[q.id] !== undefined).length;
+          const lecCorrect = revealResults ? qs.filter((q) => state.answers[q.id] === q.answer).length : 0;
+          const lecWrong = revealResults ? qs.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer).length : 0;
+          const scorePct = qs.length > 0 && revealResults ? Math.round((lecCorrect / qs.length) * 100) : 0;
+
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900 leading-snug">${lec.title}</h3>
+                  <p class="text-[11px] text-slate-500 mt-0.5">${lec.source}</p>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-200/80 text-slate-700 shrink-0">
+                  ${revealResults ? lecCorrect : lecAnswered}/${qs.length}
+                </span>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-600">Answered: ${lecAnswered}/${qs.length}</span>
+                  <span class="text-slate-500">${revealResults ? scorePct + "% Score" : "Hidden"}</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
+                  <div class="bg-blue-600 h-1.5 rounded-full transition-all duration-300" style="width: ${revealResults ? scorePct : Math.round((lecAnswered / qs.length) * 100)}%"></div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-1 text-xs font-semibold">
+                <div class="flex items-center gap-3">
+                  <span class="text-emerald-600 dark:text-emerald-400">✓ ${revealResults ? lecCorrect : "—"} Correct</span>
+                  <span class="text-rose-600 dark:text-rose-400">✕ ${revealResults ? lecWrong : "—"} Wrong</span>
+                </div>
+                <button onclick="practiceLecture('${lec.id}')" class="text-blue-600 dark:text-blue-400 hover:underline font-bold">
+                  Practice →
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderNavigator() {
+      const filtered = getFilteredQuestions();
+      document.getElementById("filtered-count-label").textContent = filtered.length;
+      const nav = document.getElementById("question-navigator");
+      const revealResults = state.mode === "study" || state.examSubmitted;
+
+      if (filtered.length === 0) {
+        nav.innerHTML = `<span class="text-xs text-slate-400 italic">No questions match current filter criteria.</span>`;
+        return;
+      }
+
+      nav.innerHTML = filtered.map((q, idx) => {
+        const ans = state.answers[q.id];
+        const isCurrent = state.layout === "single" && idx === state.currentIndex;
+        let btnClass = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+
+        if (ans !== undefined) {
+          if (!revealResults) {
+            btnClass = "bg-indigo-100 text-indigo-800 border-indigo-300 font-bold";
+          } else if (ans === q.answer) {
+            btnClass = "bg-emerald-500 text-white border-emerald-600 font-bold";
+          } else {
+            btnClass = "bg-rose-500 text-white border-rose-600 font-bold";
+          }
+        }
+
+        if (isCurrent) {
+          btnClass += " ring-2 ring-blue-500 ring-offset-1 dark:ring-offset-slate-900";
+        }
+
+        return `
+          <button onclick="jumpToQuestion(${idx})" title="Question #${q.id}: ${q.topic}"
+            class="w-9 h-9 rounded-lg border text-xs font-bold flex items-center justify-center transition ${btnClass}">
+            ${q.id}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function buildQuestionCardHTML(q, displayIndex, totalFiltered) {
+      const userAns = state.answers[q.id];
+      const isAnswered = userAns !== undefined;
+      const revealResults = state.mode === "study" || state.examSubmitted;
+      const isCorrect = isAnswered && userAns === q.answer;
+      const letters = ["A", "B", "C", "D"];
+
+      const diffBadge = q.difficulty === "Hard"
+        ? "bg-purple-50 text-purple-700 border-purple-200"
+        : "bg-sky-50 text-sky-700 border-sky-200";
+
+      const typeBadge = q.type === "MCQ"
+        ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+        : "bg-teal-50 text-teal-700 border-teal-200";
+
+      const optionsHTML = q.options.map((opt, optIdx) => {
+        const isSelected = userAns === optIdx;
+        const isRightOption = q.answer === optIdx;
+
+        let cardStyle = "border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 text-slate-800";
+        let badgeStyle = "bg-slate-100 text-slate-600 border-slate-200";
+        let statusTag = "";
+
+        if (revealResults && isAnswered) {
+          if (isRightOption) {
+            cardStyle = "border-emerald-500 bg-emerald-50/70 text-emerald-950 font-semibold";
+            badgeStyle = "bg-emerald-600 text-white border-emerald-600";
+            statusTag = `<span class="text-xs font-bold text-emerald-700 shrink-0">✓ Correct Answer</span>`;
+          } else if (isSelected && !isRightOption) {
+            cardStyle = "border-rose-500 bg-rose-50/70 text-rose-950 font-semibold";
+            badgeStyle = "bg-rose-600 text-white border-rose-600";
+            statusTag = `<span class="text-xs font-bold text-rose-700 shrink-0">✕ Your Choice</span>`;
+          } else {
+            cardStyle = "border-slate-200 bg-slate-50/50 text-slate-400 opacity-75";
+          }
+        } else if (isSelected) {
+          cardStyle = "border-indigo-600 bg-indigo-50/70 text-indigo-950 font-semibold";
+          badgeStyle = "bg-indigo-600 text-white border-indigo-600";
+          statusTag = `<span class="text-xs font-bold text-indigo-700 shrink-0">Selected</span>`;
+        }
+
+        const labelPrefix = q.type === "MCQ" ? letters[optIdx] : (optIdx === 0 ? "T" : "F");
+
+        return `
+          <button type="button" onclick="selectAnswer(${q.id}, ${optIdx})"
+            class="option-btn w-full text-left p-3.5 sm:p-4 rounded-xl border-2 flex items-center justify-between gap-3 ${cardStyle}">
+            <div class="flex items-center gap-3.5">
+              <span class="w-8 h-8 rounded-lg border text-xs font-extrabold flex items-center justify-center shrink-0 ${badgeStyle}">
+                ${labelPrefix}
+              </span>
+              <span class="text-sm sm:text-base leading-snug">${opt}</span>
+            </div>
+            ${statusTag}
+          </button>
+        `;
+      }).join("");
+
+      const explanationHTML = (revealResults && isAnswered) ? `
+        <div class="mt-5 rounded-xl p-4 sm:p-5 border ${isCorrect ? "bg-emerald-50/80 border-emerald-200" : "bg-rose-50/80 border-rose-200"} fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider ${isCorrect ? "text-emerald-800" : "text-rose-800"}">
+              ${isCorrect ? "✓ Correct — Key Concept Rationale" : "✕ Incorrect — Review Explanation"}
+            </span>
+            <span class="ref-badge text-xs font-semibold text-slate-700 bg-white/80 px-2.5 py-1 rounded-lg border border-slate-200">
+              📖 ${q.reference}
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            ${q.explanation}
+          </p>
+        </div>
+      ` : "";
+
+      return `
+        <article id="q-card-${q.id}" class="glass-card rounded-2xl p-5 sm:p-7 fade-in">
+          <!-- Card Metadata Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">
+                Question #${q.id}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${typeBadge}">
+                ${q.type === "MCQ" ? "Multiple Choice" : "True / False"}
+              </span>
+              <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${diffBadge}">
+                ${q.difficulty}
+              </span>
+              <span class="text-xs font-semibold text-slate-500">
+                • ${q.lectureTitle}
+              </span>
+            </div>
+            <span class="text-xs font-medium text-slate-400">
+              Topic: <strong class="text-slate-600">${q.topic}</strong>
+            </span>
+          </div>
+
+          <!-- Question Stem -->
+          <h3 class="mt-5 text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+            ${q.question}
+          </h3>
+
+          <!-- Options List -->
+          <div class="mt-5 space-y-3">
+            ${optionsHTML}
+          </div>
+
+          <!-- Immediate Explanation & Citation -->
+          ${explanationHTML}
+        </article>
+      `;
+    }
+
+    function renderQuestions() {
+      const filtered = getFilteredQuestions();
+      const container = document.getElementById("questions-container");
+      const paginationBar = document.getElementById("single-pagination-bar");
+
+      if (filtered.length === 0) {
+        paginationBar.classList.add("hidden");
+        container.innerHTML = `
+          <div class="glass-card rounded-2xl p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-500 mx-auto flex items-center justify-center font-bold text-lg">?</div>
+            <h3 class="text-base font-extrabold text-slate-900">No Questions Match Current Filters</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">Try clearing your Lecture, Type, Difficulty, or Status filter to view the full 50-question bank.</p>
+            <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.currentIndex >= filtered.length) {
+        state.currentIndex = 0;
+      }
+
+      if (state.layout === "single") {
+        paginationBar.classList.remove("hidden");
+        const q = filtered[state.currentIndex];
+        container.innerHTML = buildQuestionCardHTML(q, state.currentIndex, filtered.length);
+        document.getElementById("single-page-indicator").textContent =
+          `Showing ${state.currentIndex + 1} of ${filtered.length} (Question #${q.id})`;
+        document.getElementById("btn-prev-q").disabled = state.currentIndex === 0;
+        document.getElementById("btn-next-q").disabled = state.currentIndex === filtered.length - 1;
+      } else {
+        paginationBar.classList.add("hidden");
+        container.innerHTML = filtered.map((q, idx) => buildQuestionCardHTML(q, idx, filtered.length)).join("");
+      }
+    }
+
+    function renderSectionSummary() {
+      const revealResults = state.mode === "study" || state.examSubmitted;
+      const lectures = [
+        {
+          id: "1",
+          title: "Chapter 01: Overview of BI & Data Warehousing",
+          source: "ch1.pdf (Pages 1–65)",
+          color: "indigo"
+        },
+        {
+          id: "2",
+          title: "Chapter 02 Pt. 1: Data Preprocessing",
+          source: "Chapter 02 - Part 01 - Data Preprocessing.pptx",
+          color: "sky"
+        },
+        {
+          id: "3",
+          title: "Chapter 02 Pt. 2 / Ch. 03: Descriptive Analysis",
+          source: "Chapter 03 - Descriptive analysis.pdf (Pages 1–73)",
+          color: "teal"
+        }
+      ];
+
+      const grid = document.getElementById("section-summary-grid");
+      grid.innerHTML = lectures.map((lec) => {
+        const qs = QUESTIONS.filter((q) => q.lecture === lec.id);
+        const answered = qs.filter((q) => state.answers[q.id] !== undefined).length;
+        const correct = revealResults ? qs.filter((q) => state.answers[q.id] === q.answer).length : 0;
+        const wrong = revealResults ? qs.filter((q) => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer).length : 0;
+        const pct = qs.length > 0 && revealResults ? Math.round((correct / qs.length) * 100) : 0;
+
+        return `
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Lecture ${lec.id}</span>
+              <h3 class="text-sm font-extrabold text-slate-900 mt-1">${lec.title}</h3>
+              <p class="text-xs text-slate-500 mt-0.5">${lec.source}</p>
+
+              <div class="mt-4 space-y-2">
+                <div class="flex justify-between text-xs font-semibold">
+                  <span class="text-slate-600">Attempted: ${answered} / ${qs.length}</span>
+                  <span class="text-emerald-700">${revealResults ? pct + "% Mastery" : "Exam In Progress"}</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                  <div class="bg-emerald-500 h-2 rounded-full transition-all" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+              <span class="font-semibold text-emerald-700">✓ ${revealResults ? correct : "—"} Correct</span>
+              <span class="font-semibold text-rose-600">✕ ${revealResults ? wrong : "—"} Wrong</span>
+              <button onclick="practiceLecture('${lec.id}')" class="font-bold text-indigo-600 hover:underline">
+                Practice →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Breakdown by Question Type & Difficulty
+      const categories = [
+        { label: "Multiple Choice Questions (MCQ)", filter: (q) => q.type === "MCQ" },
+        { label: "True / False Questions (T/F)", filter: (q) => q.type === "TF" },
+        { label: "Medium Difficulty Questions", filter: (q) => q.difficulty === "Medium" },
+        { label: "Hard Difficulty Questions", filter: (q) => q.difficulty === "Hard" }
+      ];
+
+      document.getElementById("type-difficulty-summary").innerHTML = categories.map((cat) => {
+        const qs = QUESTIONS.filter(cat.filter);
+        const answered = qs.filter((q) => state.answers[q.id] !== undefined).length;
+        const correct = revealResults ? qs.filter((q) => state.answers[q.id] === q.answer).length : 0;
+        const acc = answered > 0 && revealResults ? Math.round((correct / answered) * 100) : 0;
+
+        return `
+          <div class="rounded-xl border border-slate-200 p-4 flex items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold text-slate-800">${cat.label}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${answered} of ${qs.length} answered</p>
+            </div>
+            <div class="text-right">
+              <span class="text-base font-extrabold text-indigo-600">${revealResults ? correct + "/" + qs.length : "—"}</span>
+              <p class="text-xs font-semibold text-slate-500">${revealResults ? acc + "% Acc." : "Hidden"}</p>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderWrongAnswersReport() {
+      const revealResults = state.mode === "study" || state.examSubmitted;
+      const wrong = revealResults ? getWrongQuestions() : [];
+      const listEl = document.getElementById("wrong-answers-list");
+      const retryBtn = document.getElementById("btn-start-retry");
+      const pill = document.getElementById("report-wrong-pill");
+
+      pill.textContent = `${wrong.length} Incorrect`;
+      retryBtn.disabled = wrong.length === 0;
+
+      if (!revealResults) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-8 text-center space-y-2">
+            <h3 class="text-base font-extrabold text-amber-900">Timed Exam In Progress</h3>
+            <p class="text-xs text-amber-800 max-w-md mx-auto">
+              Answers and the Wrong Answers Report are hidden during Timed Exam Mode until you click <strong>Submit Exam</strong> or switch back to <strong>Study Mode</strong>.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      if (wrong.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-10 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white mx-auto flex items-center justify-center font-extrabold text-xl">✓</div>
+            <h3 class="text-base font-extrabold text-emerald-950">Zero Incorrect Answers!</h3>
+            <p class="text-xs text-emerald-800 max-w-md mx-auto">
+              You currently have no missed questions recorded. Continue practicing or switch to Exam Mode to test yourself under timed conditions.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      listEl.innerHTML = wrong.map((q) => {
+        const userIdx = state.answers[q.id];
+        const userText = q.type === "MCQ"
+          ? `${letters[userIdx]}. ${q.options[userIdx]}`
+          : q.options[userIdx];
+        const correctText = q.type === "MCQ"
+          ? `${letters[q.answer]}. ${q.options[q.answer]}`
+          : q.options[q.answer];
+
+        return `
+          <div class="rounded-2xl border border-rose-200 bg-rose-50/30 p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-extrabold">Question #${q.id}</span>
+                <span class="text-xs font-bold text-slate-700">${q.lectureTitle}</span>
+                <span class="text-xs text-slate-500">• ${q.topic}</span>
+              </div>
+              <span class="ref-badge text-xs font-semibold text-slate-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200">
+                📖 ${q.reference}
+              </span>
+            </div>
+
+            <p class="text-sm font-bold text-slate-900 leading-relaxed">${q.question}</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+              <div class="rounded-xl bg-rose-100/80 border border-rose-300 p-3">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800 block">✕ Your Selected Answer</span>
+                <span class="text-xs sm:text-sm font-semibold text-rose-950 mt-1 block">${userText}</span>
+              </div>
+              <div class="rounded-xl bg-emerald-100/80 border border-emerald-300 p-3">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 block">✓ Verified Correct Answer</span>
+                <span class="text-xs sm:text-sm font-semibold text-emerald-950 mt-1 block">${correctText}</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-white border border-slate-200 p-3.5 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-slate-900">Explanation:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetFilters() {
+      state.lectureFilter = "all";
+      state.typeFilter = "all";
+      state.diffFilter = "all";
+      state.statusFilter = "all";
+      state.searchQuery = "";
+      state.currentIndex = 0;
+      document.getElementById("filter-type").value = "all";
+      document.getElementById("filter-difficulty").value = "all";
+      document.getElementById("filter-status").value = "all";
+      const searchInput = document.getElementById("filter-search");
+      if (searchInput) searchInput.value = "";
+      setLectureFilter("all");
+    }
+
+    // =========================================================================
+    // RESET MODAL
+    // =========================================================================
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+
+    function closeResetModal() {
+      document.getElementById("reset-modal").classList.add("hidden");
+    }
+
+    function confirmReset() {
+      stopTimer();
+      state.answers = {};
+      state.examSubmitted = false;
+      state.timerSeconds = state.timerDuration * 60;
+      state.currentIndex = 0;
+      state.retryMode = false;
+      state.retryIds = [];
+      document.getElementById("retry-banner").classList.add("hidden");
+      closeResetModal();
+      saveState();
+      if (state.mode === "exam") {
+        startTimer();
+      }
+      renderAll();
+      showToast("All test bank progress has been reset");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderNavigator();
+      renderQuestions();
+      renderSectionSummary();
+      renderWrongAnswersReport();
+    }
+
+    // Initialize on Window Load
+    window.onload = function () {
+      initTheme();
+      loadState();
+      // Sync UI controls with loaded state
+      document.getElementById("filter-type").value = state.typeFilter;
+      document.getElementById("filter-difficulty").value = state.diffFilter;
+      document.getElementById("filter-status").value = state.statusFilter;
+      const searchInput = document.getElementById("filter-search");
+      if (searchInput) searchInput.value = state.searchQuery || "";
+      document.getElementById("timer-duration").value = String(state.timerDuration || 60);
+
+      document.querySelectorAll(".lec-pill").forEach((btn) => {
+        if (btn.getAttribute("data-lec") === state.lectureFilter) {
+          btn.className = "lec-pill px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white transition shadow-xs";
+        } else {
+          btn.className = "lec-pill px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+      });
+
+      if (state.retryMode && state.retryIds.length > 0) {
+        document.getElementById("retry-banner").classList.remove("hidden");
+        document.getElementById("retry-banner-sub").textContent =
+          `Re-attempting ${state.retryIds.length} missed question(s) to achieve 100% mastery.`;
+      }
+
+      if (state.mode === "exam") {
+        const activeBtnClass = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white shadow-sm";
+        const inactiveBtnClass = "px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900";
+        document.getElementById("btn-mode-exam").className = activeBtnClass;
+        document.getElementById("btn-mode-study").className = inactiveBtnClass;
+        const btnDashExam = document.getElementById("btn-dash-exam");
+        const btnDashStudy = document.getElementById("btn-dash-study");
+        if (btnDashExam) btnDashExam.className = activeBtnClass;
+        if (btnDashStudy) btnDashStudy.className = inactiveBtnClass;
+        document.getElementById("exam-timer-controls").classList.remove("hidden");
+        document.getElementById("exam-timer-controls").classList.add("flex");
+        updateTimerDisplay();
+        if (!state.examSubmitted) startTimer();
+      }
+
+      setLayout(state.layout);
+      switchView(state.view);
+    };
+  </script>
+</body>
+</html>
